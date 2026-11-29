@@ -71,7 +71,13 @@ int searchForPlayerID(const player Players[], int size, int playerID);
 Node *findCandidate(Node *head, const int &id);
 bool addCandidate(Node *&head, const player &p);
 bool popCandidate(Node *&head, player &out);
+bool removeCandidateById(Node *&head, int targetId);
+void showShortList(const Node *head);
 void clearList(Node *&head);
+
+// short list submenu
+void showShortlistMenu();
+void runShortlistMenu(Node *&head, player Players[], int numPlayers);
 
 // Menu
 void showMenu();

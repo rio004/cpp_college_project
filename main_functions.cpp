@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <sstream>
 
 #include "main_functions.h"
@@ -194,7 +195,7 @@ void writeToOutputFile(string filename, const player Players[],
             << Players[i].kdRatio << "," << Players[i].scout_status << "\n";
   }
   outFile.close();
-  cout << "\nAll Availiable Player data are written to: " << filename << endl;
+  cout << "\nAll Available Player data are written to: " << filename << endl;
 }
 
 void writingToFixturesOutputFile(string filename, const fixture Fixtures[],
@@ -219,7 +220,7 @@ void writingToFixturesOutputFile(string filename, const fixture Fixtures[],
             << Fixtures[i].match_stats.game_name << "\n";
   }
   outFile.close();
-  cout << "\nAll Availiable Fixture data are written to: " << filename << endl;
+  cout << "\nAll Available Fixture data are written to: " << filename << endl;
 }
 
 // Linear Search: Searches the every element of the array and checks if the ID
@@ -444,7 +445,13 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
     showShortlistMenu();
     if (!(cin >> subChoice))
     {
+      if (cin.eof())
+      {
+        break;
+      }
       cout << "Invalid input. Please enter a number.\n";
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
       continue;
     }
 
@@ -475,6 +482,8 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
       if (!(cin >> targetId))
       {
         cout << "Invalid PlayerID.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         break;
       }
 
@@ -522,7 +531,12 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
 
         char signChoice;
         cout << "Sign this player? (y/n): ";
-        cin >> signChoice;
+        if (!(cin >> signChoice))
+        {
+          cin.clear();
+          cin.ignore(numeric_limits<streamsize>::max(), '\n');
+          signChoice = 'n';
+        }
 
         if (signChoice == 'y' || signChoice == 'Y')
         {
@@ -545,7 +559,10 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
         }
 
         cout << "Continue reviewing next candidate? (y/n): ";
-        cin >> cont;
+        if (!(cin >> cont))
+        {
+          break;
+        }
       }
       break;
     }
@@ -569,6 +586,8 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
       if (!(cin >> targetId))
       {
         cout << "Invalid PlayerID.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         break;
       }
 
@@ -606,7 +625,13 @@ void runMenu(player Players[], int numPlayers, fixture Fixtures[],
     showMenu();
     if (!(cin >> choice))
     {
+      if (cin.eof())
+      {
+        break;
+      }
       cout << "Invalid input. Please enter a number.\n";
+      cin.clear();
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
       continue;
     }
 
@@ -669,7 +694,6 @@ void runMenu(player Players[], int numPlayers, fixture Fixtures[],
       // Shortlist
       cout << "Shortlist\n";
       runShortlistMenu(shortlistHead, Players, numPlayers);
-      clearList(shortlistHead);
       break;
 
     case 7:
@@ -681,4 +705,6 @@ void runMenu(player Players[], int numPlayers, fixture Fixtures[],
       break;
     }
   }
+
+  clearList(shortlistHead);
 }
