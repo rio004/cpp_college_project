@@ -73,7 +73,8 @@ void sortById(game games[], int count)
   }
 }
 
-void readingInputfiles(string filename, player Players[], int *p_numPlayers)
+void readingInputfiles(string filename, player Players[], int *p_numPlayers,
+                       int maxPlayers)
 {
   ifstream inFile(filename); // Reads the file
 
@@ -90,7 +91,7 @@ void readingInputfiles(string filename, player Players[], int *p_numPlayers)
     *p_numPlayers = 0;
 
     // Reads the lines until the file ends or whent the array  is full
-    while (getline(inFile, line) && *p_numPlayers < MAX_PLAYERS)
+    while (getline(inFile, line) && *p_numPlayers < maxPlayers)
     {
       stringstream ss(line); // turns the rows into a stream so the getline
                              // function can start reading the file
@@ -133,7 +134,7 @@ void readingInputfiles(string filename, player Players[], int *p_numPlayers)
 }
 
 void readingFixturesInputFiles(string filename, fixture Fixtures[],
-                               int *p_numFixtures)
+                               int *p_numFixtures, int maxFixtures)
 {
   ifstream inFile(filename);
 
@@ -147,7 +148,7 @@ void readingFixturesInputFiles(string filename, fixture Fixtures[],
     getline(inFile, line);
     *p_numFixtures = 0;
 
-    while (getline(inFile, line) && *p_numFixtures < MAX_FIXTURES)
+    while (getline(inFile, line) && *p_numFixtures < maxFixtures)
     {
       stringstream ss(line);
       string hold;
@@ -194,7 +195,7 @@ void writeToOutputFile(string filename, const player Players[],
             << Players[i].kdRatio << "," << Players[i].scout_status << "\n";
   }
   outFile.close();
-  cout << "\nAll Availiable Player data are written to: " << filename << endl;
+  cout << "\nAll Available Player data are written to: " << filename << endl;
 }
 
 void writingToFixturesOutputFile(string filename, const fixture Fixtures[],
@@ -219,7 +220,7 @@ void writingToFixturesOutputFile(string filename, const fixture Fixtures[],
             << Fixtures[i].match_stats.game_name << "\n";
   }
   outFile.close();
-  cout << "\nAll Availiable Fixture data are written to: " << filename << endl;
+  cout << "\nAll Available Fixture data are written to: " << filename << endl;
 }
 
 // Linear Search: Searches the every element of the array and checks if the ID
@@ -445,7 +446,7 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
     if (!(cin >> subChoice))
     {
       cout << "Invalid input. Please enter a number.\n";
-      continue;
+      break;
     }
 
     switch (subChoice)
@@ -522,7 +523,10 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
 
         char signChoice;
         cout << "Sign this player? (y/n): ";
-        cin >> signChoice;
+        if (!(cin >> signChoice))
+        {
+          signChoice = 'n';
+        }
 
         if (signChoice == 'y' || signChoice == 'Y')
         {
@@ -545,7 +549,10 @@ void runShortlistMenu(Node *&head, player Players[], int numPlayers)
         }
 
         cout << "Continue reviewing next candidate? (y/n): ";
-        cin >> cont;
+        if (!(cin >> cont))
+        {
+          break;
+        }
       }
       break;
     }
@@ -607,7 +614,7 @@ void runMenu(player Players[], int numPlayers, fixture Fixtures[],
     if (!(cin >> choice))
     {
       cout << "Invalid input. Please enter a number.\n";
-      continue;
+      break;
     }
 
     switch (choice)
@@ -681,4 +688,5 @@ void runMenu(player Players[], int numPlayers, fixture Fixtures[],
       break;
     }
   }
+
 }

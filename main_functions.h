@@ -57,13 +57,15 @@ void sortById(fixture fixtures[], int count);
 void sortById(game games[], int count);
 
 // Function Prototypes: FileI/O and Linear Search
-void readingInputfiles(string filename, player Players[], int *p_numPlayers);
+void readingInputfiles(string filename, player Players[], int *p_numPlayers,
+                       int maxPlayers = MAX_PLAYERS);
 void writeToOutputFile(string filename, const player Players[], int numPlayers);
 
 void writingToFixturesOutputFile(string filename, const fixture Fixtures[],
                                  int numFixtures);
 void readingFixturesInputFiles(string filename, fixture Fixtures[],
-                               int *p_numFixtures);
+                               int *p_numFixtures,
+                               int maxFixtures = MAX_FIXTURES);
 
 int searchForPlayerID(const player Players[], int size, int playerID);
 
@@ -71,7 +73,13 @@ int searchForPlayerID(const player Players[], int size, int playerID);
 Node *findCandidate(Node *head, const int &id);
 bool addCandidate(Node *&head, const player &p);
 bool popCandidate(Node *&head, player &out);
+bool removeCandidateById(Node *&head, int targetId);
+void showShortList(const Node *head);
 void clearList(Node *&head);
+
+// short list submenu
+void showShortlistMenu();
+void runShortlistMenu(Node *&head, player Players[], int numPlayers);
 
 // Menu
 void showMenu();

@@ -24,16 +24,16 @@ add_executable(
 )
 
 add_executable(
-    run_tests
+    unit_tests
     function_tests.cpp
     main_functions.cpp
 )
 
 target_link_libraries(
-    run_tests
+    unit_tests
     PRIVATE
     gtest_main
 )
 
 include(GoogleTest)
-gtest_discover_tests(run_tests)
+gtest_discover_tests(unit_tests)
